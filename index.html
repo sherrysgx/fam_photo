@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Page</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#fefefe; color:#222; text-align:center; padding-top:50px; }
+    .card { display:inline-block; padding:20px 30px; border-radius:12px; border:1px solid #ddd; box-shadow:0 10px 40px rgba(0,0,0,0.08); background:#fff; margin:20px; }
+    button { font-size:16px; padding:10px 20px; border:none; border-radius:8px; background:#2a9d8f; color:#fff; cursor:pointer; }
+    button:hover { background:#21807a; }
+    .calc-display { width:280px; font-size:24px; padding:15px; background:#333; color:#0f0; border-radius:8px; margin-bottom:15px; text-align:right; font-weight:bold; word-wrap:break-word; }
+    .calc-buttons { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; }
+    .calc-btn { padding:15px; font-size:18px; border:none; border-radius:6px; cursor:pointer; background:#444; color:#fff; }
+    .calc-btn:hover { background:#555; }
+    .calc-btn.operator { background:#ff9800; }
+    .calc-btn.operator:hover { background:#e68900; }
+    .calc-btn.equals { background:#2a9d8f; grid-column:span 2; }
+    .calc-btn.equals:hover { background:#21807a; }
+    .calc-btn.clear { background:#d32f2f; grid-column:span 2; }
+    .calc-btn.clear:hover { background:#b71c1c; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hello!</h1>
+    <p>This is a simple HTML file you can open in your browser.</p>
+    <button onclick="alert('You clicked the button!')">Try me</button>
+  </div>
+
+  <div class="card">
+    <h2>Calculator</h2>
+    <div class="calc-display" id="display">0</div>
+    <div class="calc-buttons">
+      <button class="calc-btn clear" onclick="clearDisplay()">Clear</button>
+      <button class="calc-btn operator" onclick="appendOperator('/')">/</button>
+      <button class="calc-btn operator" onclick="appendOperator('*')">×</button>
+      <button class="calc-btn" onclick="appendNumber('7')">7</button>
+      <button class="calc-btn" onclick="appendNumber('8')">8</button>
+      <button class="calc-btn" onclick="appendNumber('9')">9</button>
+      <button class="calc-btn operator" onclick="appendOperator('-')">−</button>
+      <button class="calc-btn" onclick="appendNumber('4')">4</button>
+      <button class="calc-btn" onclick="appendNumber('5')">5</button>
+      <button class="calc-btn" onclick="appendNumber('6')">6</button>
+      <button class="calc-btn operator" onclick="appendOperator('+')">+</button>
+      <button class="calc-btn" onclick="appendNumber('1')">1</button>
+      <button class="calc-btn" onclick="appendNumber('2')">2</button>
+      <button class="calc-btn" onclick="appendNumber('3')">3</button>
+      <button class="calc-btn" onclick="appendNumber('.')">.</button>
+      <button class="calc-btn" onclick="appendNumber('0')">0</button>
+      <button class="calc-btn equals" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    let display = document.getElementById('display');
+    let currentValue = '0';
+    let operator = null;
+    let previousValue = null;
+
+    function updateDisplay() {
+      display.textContent = currentValue;
+    }
+
+    function appendNumber(num) {
+      if (currentValue === '0' && num !== '.') {
+        currentValue = num;
+      } else if (num === '.' && currentValue.includes('.')) {
+        return;
+      } else {
+        currentValue += num;
+      }
+      updateDisplay();
+    }
+
+    function appendOperator(op) {
+      if (operator !== null && currentValue !== '') {
+        calculate();
+      }
+      previousValue = currentValue;
+      operator = op;
+      currentValue = '';
+    }
+
+    function calculate() {
+      if (operator === null || currentValue === '') return;
+      
+      let result;
+      const prev = parseFloat(previousValue);
+      const current = parseFloat(currentValue);
+
+      switch(operator) {
+        case '+': result = prev + current; break;
+        case '-': result = prev - current; break;
+        case '*': result = prev * current; break;
+        case '/': result = current !== 0 ? prev / current : 0; break;
+        default: return;
+      }
+
+      currentValue = result.toString();
+      operator = null;
+      previousValue = null;
+      updateDisplay();
+    }
+
+    function clearDisplay() {
+      currentValue = '0';
+      operator = null;
+      previousValue = null;
+      updateDisplay();
+    }
+  </script>
+</body>
+</html>
