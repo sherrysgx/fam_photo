@@ -1,0 +1,389 @@
+:root {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #23332d;
+  background: #f7f6f1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 87% 1%, rgba(231, 210, 170, 0.3), transparent 30rem),
+    #f7f6f1;
+}
+
+a { color: inherit; }
+
+.page {
+  width: min(1200px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 28px 0 24px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 11px;
+  background: #345b48;
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
+}
+
+.library-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #738078;
+  font-size: 0.79rem;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7d9b7a;
+  box-shadow: 0 0 0 3px #e6ede3;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  align-items: end;
+  gap: 48px;
+  padding: 70px 0 56px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #ad735c;
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1, h2, h3, p { margin-top: 0; }
+
+h1 {
+  margin-bottom: 19px;
+  font-family: Georgia, serif;
+  font-size: clamp(2.9rem, 6vw, 5.3rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+}
+
+h1 em {
+  color: #52735d;
+  font-weight: 600;
+}
+
+.intro {
+  max-width: 540px;
+  margin-bottom: 0;
+  color: #758078;
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.year-card {
+  display: grid;
+  gap: 5px;
+  padding: 20px 21px 18px;
+  border: 1px solid #e8e7df;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 8px 25px rgba(44, 58, 48, 0.035);
+}
+
+.year-label {
+  color: #8c958f;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.year-number {
+  margin-top: 2px;
+  font-family: Georgia, serif;
+  font-size: 2.8rem;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.year-caption {
+  color: #8c958f;
+  font-size: 0.77rem;
+}
+
+.download-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid #ecebe5;
+  color: #41664e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.download-link span { font-size: 1rem; }
+.download-link:hover { color: #ad735c; }
+
+.notices { margin: -20px 0 28px; }
+
+.notice {
+  margin-bottom: 8px;
+  padding: 12px 15px;
+  border: 1px solid #e8d2c2;
+  border-radius: 10px;
+  background: #fffaf5;
+  color: #80543e;
+  font-size: 0.83rem;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 19px;
+}
+
+.section-heading .eyebrow { margin-bottom: 5px; }
+
+h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 1.8rem;
+  letter-spacing: -0.035em;
+}
+
+.folder-count {
+  padding-bottom: 5px;
+  color: #969d97;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.month-card {
+  min-width: 0;
+  padding: 17px 18px 16px;
+  border: 1px solid #e8e7df;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(44, 58, 48, 0.025);
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.month-card:hover {
+  transform: translateY(-2px);
+  border-color: #d3ddd2;
+  box-shadow: 0 10px 24px rgba(44, 58, 48, 0.07);
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.folder-icon {
+  position: relative;
+  width: 34px;
+  height: 24px;
+  flex: 0 0 auto;
+  margin-top: 4px;
+  border-radius: 5px;
+  background: #e7eddf;
+}
+
+.folder-icon::before {
+  position: absolute;
+  top: -4px;
+  left: 2px;
+  width: 14px;
+  height: 7px;
+  border-radius: 4px 4px 0 0;
+  background: #e7eddf;
+  content: "";
+}
+
+.folder-tab {
+  position: absolute;
+  inset: 5px 0 0;
+  border-radius: 4px;
+  background: #dce6d5;
+}
+
+.month-title { min-width: 0; }
+
+h3 {
+  overflow: hidden;
+  margin: 0 0 3px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.13rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.month-title p {
+  margin: 0;
+  color: #909992;
+  font-size: 0.71rem;
+}
+
+.month-number {
+  margin-left: auto;
+  color: #b7beb8;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.photo-strip, .empty-folder {
+  display: flex;
+  align-items: center;
+  height: 94px;
+  margin: 15px 0 13px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #f7f8f4;
+}
+
+.photo-strip { gap: 3px; }
+
+.photo-strip img {
+  width: 33.333%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-strip img:only-child { width: 100%; }
+.photo-strip img:first-child:nth-last-child(2),
+.photo-strip img:first-child:nth-last-child(2) ~ img { width: 50%; }
+
+.more-photos {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  margin-left: -47px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: rgba(35, 51, 45, 0.78);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.empty-folder {
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  color: #a7b1a7;
+}
+
+.empty-folder span {
+  color: #b4c3b0;
+  font-size: 1.1rem;
+}
+
+.empty-folder p {
+  margin: 0;
+  font-size: 0.68rem;
+}
+
+.upload-form { margin: 0; }
+
+.file-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 37px;
+  border: 1px solid #e3e8e0;
+  border-radius: 8px;
+  background: #fbfcf9;
+  color: #4c6c54;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.file-picker:hover {
+  border-color: #cbd9c9;
+  background: #f2f6ef;
+}
+
+.file-picker span { font-size: 1rem; }
+.file-picker input { display: none; }
+
+footer {
+  margin-top: 25px;
+  color: #9aa19b;
+  font-size: 0.69rem;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .page { width: min(100% - 40px, 720px); }
+  .hero { grid-template-columns: minmax(0, 1fr) 210px; gap: 24px; }
+  .month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 580px) {
+  .page { width: calc(100% - 32px); padding-top: 16px; }
+  .library-status { font-size: 0; }
+  .library-status .status-dot { width: 9px; height: 9px; }
+  .hero { grid-template-columns: 1fr; gap: 23px; padding: 48px 0 36px; }
+  h1 { font-size: clamp(2.65rem, 12vw, 4rem); }
+  .year-card { grid-template-columns: auto 1fr; align-items: center; column-gap: 13px; }
+  .year-label { grid-column: 1 / -1; }
+  .year-number { grid-row: span 2; }
+  .year-caption { align-self: end; }
+  .download-link { grid-column: 1 / -1; }
+  .folder-count { font-size: 0.56rem; }
+  h2 { font-size: 1.55rem; }
+  .month-grid { gap: 10px; }
+  .month-card { padding: 13px 12px 12px; }
+  .card-heading { gap: 8px; }
+  .folder-icon { width: 29px; height: 21px; }
+  h3 { font-size: 1rem; }
+  .photo-strip, .empty-folder { height: 76px; }
+}

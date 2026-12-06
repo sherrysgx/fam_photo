@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family Calendar Photo Library</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>Family album</span>
+      </a>
+      <span class="library-status"><span class="status-dot"></span> Your private photo library</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">The family calendar project</p>
+        <h1>A year of memories,<br><em>one month at a time.</em></h1>
+        <p class="intro">Drop a favorite photo into each month. Your calendar collection stays together in twelve tidy folders.</p>
+      </div>
+      <aside class="year-card">
+        <span class="year-label">YOUR COLLECTION</span>
+        <strong class="year-number">{{ "%02d"|format(total) }}</strong>
+        <span class="year-caption">photos saved</span>
+        <a class="download-link" href="{{ url_for('download') }}">
+          Download all photos <span aria-hidden="true">↗</span>
+        </a>
+      </aside>
+    </section>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="notices" role="status">
+          {% for message in messages %}
+            <p class="notice">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Your folders</p>
+        <h2>Choose a month</h2>
+      </div>
+      <span class="folder-count">12 MONTH FOLDERS</span>
+    </div>
+
+    <section class="month-grid" aria-label="Photo folders by month">
+      {% for month in months %}
+        {% set photos = photos_by_month[month] %}
+        <article class="month-card">
+          <div class="card-heading">
+            <span class="folder-icon" aria-hidden="true">
+              <span class="folder-tab"></span>
+            </span>
+            <div class="month-title">
+              <h3>{{ month }}</h3>
+              <p>{{ photos|length }} photo{{ "s" if photos|length != 1 else "" }}</p>
+            </div>
+            <span class="month-number">{{ "%02d"|format(loop.index) }}</span>
+          </div>
+
+          {% if photos %}
+            <div class="photo-strip">
+              {% for photo in photos[:3] %}
+                <img
+                  src="{{ url_for('photo_file', month=month, filename=photo.name) }}"
+                  alt="{{ month }} family photo"
+                  loading="lazy"
+                >
+              {% endfor %}
+              {% if photos|length > 3 %}
+                <span class="more-photos">+{{ photos|length - 3 }}</span>
+              {% endif %}
+            </div>
+          {% else %}
+            <div class="empty-folder">
+              <span aria-hidden="true">✳</span>
+              <p>Your {{ month }} moment goes here</p>
+            </div>
+          {% endif %}
+
+          <form
+            class="upload-form"
+            action="{{ url_for('upload', month=month) }}"
+            method="post"
+            enctype="multipart/form-data"
+          >
+            <label class="file-picker">
+              <span aria-hidden="true">＋</span> Choose one photo
+              <input
+                type="file"
+                name="photo"
+                accept="image/*,.heic,.heif"
+                required
+                onchange="this.form.requestSubmit()"
+              >
+            </label>
+          </form>
+        </article>
+      {% endfor %}
+    </section>
+
+    <footer>
+      Photos are saved on this computer. Upload one image at a time to the month folder you choose.
+    </footer>
+  </main>
+</body>
+</html>
